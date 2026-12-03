@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from pydantic import BaseModel, EmailStr, Field, field_validator, computed_field, ConfigDict
 from fastapi import FastAPI, Path, Depends, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, text, Column, String, Integer, func
 from sqlalchemy.orm import sessionmaker, DeclarativeBase, Session
 from sqlalchemy.exc import IntegrityError
@@ -98,6 +99,28 @@ def get_db():
         db.close()
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+    ],
+
+    allow_credentials=False,
+
+    allow_methods=[
+        "GET",
+        "POST",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+    ],
+
+    allow_headers=[
+        "Content-Type"
+    ],
+)
 
 @app.get("/student/{student_id}", 
          response_model=StudentResponse, 
