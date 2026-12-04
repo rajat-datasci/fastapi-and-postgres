@@ -8,7 +8,15 @@
 (() => {
   'use strict';
 
-  const API_BASE = (window.STUDENT_API_BASE || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+const API_BASE = (
+    window.STUDENT_API_BASE ||
+    (isLocal
+        ? "http://127.0.0.1:8000"
+        : "https://YOUR-BACKEND.onrender.com")
+).replace(/\/$/, "");
+
   const state = {
     page: 1,
     limit: 10,
