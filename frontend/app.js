@@ -14,7 +14,7 @@ const API_BASE = (
     window.STUDENT_API_BASE ||
     (isLocal
         ? "http://127.0.0.1:8000"
-        : "https://fastapi-and-postgres-vnif.onrender.com/students")
+        : "https://fastapi-and-postgres-vnif.onrender.com")
 ).replace(/\/$/, "");
 
   const state = {
